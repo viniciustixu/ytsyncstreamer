@@ -119,6 +119,14 @@
   .shot img { display: block; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); box-shadow: var(--shadow); }
   .shot figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; }
 
+  .promo { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 480px; margin: 30px auto 0; padding: 16px 18px; border: 1px solid rgba(255,0,51,.45); border-radius: 14px; background: linear-gradient(120deg, rgba(255,0,51,.2), rgba(255,0,51,.05)); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: border-color .15s, transform .15s; }
+  .promo:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .promo svg { width: 28px; height: 28px; flex: none; fill: #ff3b3b; }
+  .promo svg:last-child { width: 22px; height: 22px; fill: currentColor; }
+  .promo span { flex: 1; font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .promo b { display: block; font-size: 17px; font-weight: 600; color: var(--text); }
+  .invite { margin: 30px 0 0; }
+  .skip { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
   .share { margin-top: 26px; }
   .share p { margin: 0 0 8px; font-size: 15px; color: var(--muted); }
   .share .result { display: flex; max-width: 480px; margin: 0 auto; }
@@ -145,6 +153,7 @@
   }
   .dots button:hover { background: rgba(255,255,255,.45); }
   .dots button[aria-current="step"] { width: 28px; background: var(--accent); }
+  .dots button.part { margin-left: 14px; }
   .dots button.done { background: rgba(255,255,255,.6); }
 
   @media (max-width: 560px) {
@@ -157,7 +166,7 @@
     nav { padding: 0 14px; gap: 8px; }
     nav .btn { padding: 10px 16px; font-size: 15px; }
     .dots { gap: 5px; } .dots button { width: 7px; height: 7px; } .dots button[aria-current="step"] { width: 16px; }
-    nav .btn svg { display: none; }
+    nav .btn svg { display: none; } .dots button.part { margin-left: 6px; }
     .obs-src { grid-template-columns: 1fr; }
     .finder, .result { flex-wrap: wrap; } .finder input, .result input { flex-basis: 100%; }
   }
@@ -180,7 +189,7 @@
         <span class="mark"><svg viewBox="0 0 24 24"><path d="M15 3v11.2A3.5 3.5 0 1 1 13 11V6H9V3h6z"/></svg></span>
         YTSync <small>streamer</small>
       </div>
-      <p class="lead">Você dá play no song request do Nightbot e <strong>cada viewer ouve a mesma música, no tempo certo da live</strong>. No fim, você ainda coloca a música atual na tela pelo OBS.</p>
+      <p class="lead">Você dá play no song request do Nightbot e <strong>cada viewer ouve a mesma música, no tempo certo da live</strong>. Se quiser, dá para mostrar a música na tela da live também.</p>
       <div class="mobile-warn">📱 O YTSync funciona <b>só no computador</b>. Abra esta página no PC para instalar.</div>
       <div class="facts"><span><span id="steps">3</span> passos</span><span>5 minutos</span><span>Grátis</span></div>
       <div class="browsers" role="group" aria-label="Seu navegador">
@@ -257,31 +266,61 @@
       <span class="kicker step">Passo 4</span>
       <h2>Conecte o seu canal</h2>
       <ol class="how">
-        <li>Escreva o <strong>@ do seu canal</strong> para achar o ID dele.
-          <form class="finder"><input type="text" placeholder="@seu_canal" aria-label="@ do seu canal" autocomplete="off" spellcheck="false"><button>Buscar</button></form>
-          <div class="find-msg" role="status"></div>
-          <div class="result"><input class="out-id" readonly aria-label="ID do canal"><button type="button" class="copy">Copiar ID</button></div>
-        </li>
         <li>Abra o <a href="https://nightbot.tv/song_requests" target="_blank" rel="noopener"><strong>song request do Nightbot</strong></a>. O painel do YTSync aparece no canto inferior direito.</li>
-        <li>Cole o <strong>ID</strong> e a <strong>chave que o Tixu te passou</strong>, e clique em <strong>Salvar</strong>.
+        <li>Cole o <strong>ID</strong> e a <strong>chave</strong> que o Tixu te mandou e clique em <strong>Salvar</strong>.
           <div class="win panel" aria-hidden="true"><div class="in">
             <b><span class="g">●</span> YTSync (streamer)</b>
-            <span class="l">ID do seu canal do YouTube</span><div class="f hl mock-id">UCxxxxxxxxxxxxxxxxxxxxxx</div>
+            <span class="l">ID do seu canal do YouTube</span><div class="f hl">UCxxxxxxxxxxxxxxxxxxxxxx</div>
             <span class="l">Chave secreta</span><div class="f hl">••••••••••••</div>
             <span class="save hl">Salvar</span>
           </div></div>
         </li>
       </ol>
-      <div class="note">Dê play em uma música: o painel deve mostrar <b>“Conectado”</b>.</div>
+      <div class="note">Dê play em uma música. O painel deve mostrar <b>“Conectado”</b>.</div>
     </div>
   </section>
 
-  <!-- 5. OBS: FONTE -->
-  <section class="slide" aria-label="Passo 5">
+  <!-- PRONTO -->
+  <section class="slide" aria-label="Pronto">
+    <div class="slide-inner center">
+      <span class="kicker">Tudo certo</span>
+      <h1>Pronto! Dê play</h1>
+      <p class="lead">Seus viewers já podem ouvir junto. Pode <strong>minimizar o navegador</strong>, só não feche a aba do Nightbot.</p>
+      <div class="note">Deixe o <b>som do Nightbot fora da live</b> no OBS. Quem toca a música é o navegador de cada viewer.</div>
+      <div class="share">
+        <p>Mande este tutorial para os seus viewers:</p>
+        <div class="result"><input readonly value="https://viniciustixu.github.io/YTSync/" aria-label="Tutorial dos viewers"><button type="button" class="copy">Copiar</button></div>
+      </div>
+      <button type="button" class="promo" data-go="next">
+        <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></svg>
+        <span><b>Deixe sua live ainda mais bonita</b>Mostre na tela a música que está tocando e quem pediu. Veja como no próximo passo.</span>
+        <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- OBS: CONVITE -->
+  <section class="slide" aria-label="Card no OBS (opcional)" data-part="obs">
+    <div class="slide-inner center">
+      <span class="kicker">Opcional</span>
+      <h1>Quer mostrar a música na live?</h1>
+      <p class="lead">Este card fica na tela pelo OBS, com a música, quem pediu e quantas pessoas estão conectadas.</p>
+      <div class="card" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></svg>
+        <div><div class="t">Nome da música</div><div class="c">Pedida por Fulano · 12 pessoas conectadas</div></div>
+      </div>
+      <p class="invite"><button class="btn" data-go="next">Quero colocar
+        <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+      </button></p>
+      <p class="skip">Não quer? Já está tudo funcionando, pode fechar esta página.</p>
+    </div>
+  </section>
+
+  <!-- OBS 1: FONTE -->
+  <section class="slide" aria-label="OBS">
     <div class="slide-inner">
-      <span class="kicker step">Passo 5</span>
+      <span class="kicker step" data-group="OBS">OBS</span>
       <h2>Crie a fonte no OBS</h2>
-      <p class="lead">É o card que mostra na live a música, quem pediu e quantas pessoas estão conectadas.</p>
       <ol class="how">
         <li>No OBS, em <strong>Fontes</strong>, clique no <strong>+</strong> e escolha <strong>Navegador</strong>.
           <div class="win" aria-hidden="true"><div class="bar-t">Fontes</div><div class="in obs-src">
@@ -294,13 +333,13 @@
     </div>
   </section>
 
-  <!-- 6. OBS: LINK -->
-  <section class="slide" aria-label="Passo 6">
+  <!-- OBS 2: LINK -->
+  <section class="slide" aria-label="OBS">
     <div class="slide-inner">
-      <span class="kicker step">Passo 6</span>
+      <span class="kicker step" data-group="OBS">OBS</span>
       <h2>Cole o seu link</h2>
       <ol class="how">
-        <li><strong>Copie o link</strong> do seu card.
+        <li>Escreva o <strong>@ do seu canal</strong>, clique em Buscar e <strong>copie o link</strong>.
           <form class="finder"><input type="text" placeholder="@seu_canal" aria-label="@ do seu canal" autocomplete="off" spellcheck="false"><button>Buscar</button></form>
           <div class="find-msg" role="status"></div>
           <div class="result"><input class="out-url" readonly aria-label="Link do card"><button type="button" class="copy">Copiar link</button></div>
@@ -317,21 +356,12 @@
     </div>
   </section>
 
-  <!-- PRONTO -->
-  <section class="slide" aria-label="Pronto">
+  <!-- OBS: PRONTO -->
+  <section class="slide" aria-label="Card pronto">
     <div class="slide-inner center">
       <span class="kicker">Tudo certo</span>
-      <h1>Pronto! Dê play</h1>
-      <p class="lead">Com a música tocando no Nightbot, o card aparece no OBS em alguns segundos. Pode <strong>minimizar o navegador</strong>, só não feche a aba.</p>
-      <div class="card" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></svg>
-        <div><div class="t">Nome da música</div><div class="c">Pedida por Fulano · 12 pessoas conectadas</div></div>
-      </div>
-      <div class="note">Deixe o <b>som do Nightbot fora da live</b> no OBS. Quem toca a música é o navegador de cada viewer.</div>
-      <div class="share">
-        <p>Mande este tutorial para os seus viewers:</p>
-        <div class="result"><input readonly value="https://viniciustixu.github.io/YTSync/" aria-label="Tutorial dos viewers"><button type="button" class="copy">Copiar</button></div>
-      </div>
+      <h1>Card na tela!</h1>
+      <p class="lead">Dê play no Nightbot e ele aparece no OBS em alguns segundos. Quando a música para, ele some sozinho.</p>
       <div class="credit">Feito por Tixu · YTSync</div>
     </div>
   </section>
@@ -389,17 +419,25 @@
       document.getElementById('browser-name').textContent = b.name;
 
       slides = allSlides.filter(function (s) { return s.dataset.skip !== id; });
-      var steps = slides.filter(function (s) { return s.querySelector('.step'); });
-      document.getElementById('steps').textContent = steps.length;
-      steps.forEach(function (s, i) {
-        s.setAttribute('aria-label', 'Passo ' + (i + 1));
-        s.querySelector('.step').textContent = 'Passo ' + (i + 1) + ' de ' + steps.length;
+      // cada parte (instalação e OBS) tem a própria contagem
+      ['', 'OBS'].forEach(function (group) {
+        var steps = slides.filter(function (s) {
+          var k = s.querySelector('.step');
+          return k && (k.dataset.group || '') === group;
+        });
+        if (!group) document.getElementById('steps').textContent = steps.length;
+        steps.forEach(function (s, i) {
+          var label = (group ? group + ' · ' : '') + 'Passo ' + (i + 1);
+          s.setAttribute('aria-label', label);
+          s.querySelector('.step').textContent = label + ' de ' + steps.length;
+        });
       });
 
       dotsBox.textContent = '';
       dots = slides.map(function (s, i) {
         var d = document.createElement('button');
         d.type = 'button';
+        if (s.dataset.part) d.className = 'part';
         d.setAttribute('aria-label', s.getAttribute('aria-label'));
         d.title = s.getAttribute('aria-label');
         d.addEventListener('click', function () { go(i); });
@@ -477,9 +515,7 @@
     }
     function showChannel(id, name) {
       var url = OVERLAY + '?channel=' + id + (name ? '&nightbot=' + encodeURIComponent(name).replace('%40', '@') : '');
-      document.querySelector('.out-id').value = id;
       document.querySelector('.out-url').value = url;
-      document.querySelector('.mock-id').textContent = id;
       document.querySelector('.mock-url').textContent = url;
       document.body.classList.add('has-channel');
     }
